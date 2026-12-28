@@ -1,0 +1,41 @@
+import { chromium } from "playwright";
+const base = "http://127.0.0.1:3210";
+const out = "/workspace/fabrica-pi/capturas-front";
+const browser = await chromium.launch({ executablePath: "/home/box/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell" });
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(String(e)));
+page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+await page.goto(base + "/entrar");
+await page.screenshot({ path: out + "/16-entrar-desktop.png", fullPage: true });
+await page.fill('input[name="email"]', "marina.exemplo@demonstracao.pi.local");
+await page.fill('input[name="password"]', "Demo-Marina-2026");
+await page.click('form button[type="submit"]');
+await page.waitForLoadState();
+await page.screenshot({ path: out + "/17-segundo-fator-desktop.png", fullPage: true });
+await page.setViewportSize({ width: 390, height: 844 });
+await page.screenshot({ path: out + "/18-segundo-fator-celular.png", fullPage: true });
+const text = await page.textContent("body");
+const code = text.match(/Código atual da demonstração:\s*(\d{6})/)[1];
+await page.fill('input[name="code"]', code);
+await page.click('main button[type="submit"]');
+await page.waitForLoadState();
+await page.setViewportSize({ width: 1280, height: 900 });
+for (const [u, n] of [["/conta", "19-conta"], ["/planos", "20-planos"]]) {
+  await page.goto(base + u);
+  await page.screenshot({ path: `${out}/${n}-desktop.png`, fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.screenshot({ path: `${out}/${n}-celular.png`, fullPage: true });
+  await page.setViewportSize({ width: 1280, height: 900 });
+}
+const href = await page.goto(base + "/painel").then(() => page.getAttribute('table.works-table tbody tr td a', 'href'));
+await page.goto(base + href + "/conferir");
+await page.screenshot({ path: out + "/21-conferir-desktop.png", fullPage: true });
+// escolher arquivo e conferir texto
+await page.goto(base + "/obras/nova");
+await page.setInputFiles("#arquivo-obra", "/tmp/obra-ficticia.txt");
+await page.waitForFunction(() => /^[a-f0-9]{64}$/.test(document.getElementById("sha256-obra").value));
+await page.screenshot({ path: out + "/22-registrar-com-arquivo-desktop.png", fullPage: true });
+console.log(await page.textContent(".file-pick-name"), "|", await page.textContent("#hash-obra"));
+console.log("erros:", JSON.stringify(errors));
+await browser.close();
