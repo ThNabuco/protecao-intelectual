@@ -243,7 +243,8 @@ test("sem credencial a integração continua simulada", async (t) => {
   assert.match(home, /Integrações simuladas/);
   const planos = await (await fetch(ctx.base + "/planos")).text();
   assert.match(planos, /aguardam decisão do Thiago/);
-  assert.doesNotMatch(planos, /R\$/);
+  assert.match(planos, /fictício, a resolver depois|fictícios, a resolver depois/);
+  for (const m of planos.matchAll(/R\$/g)) assert.match(planos.slice(m.index, m.index + 40), /fictício/, "preço sem marca de fictício");
 });
 
 test("modo real sem permissão de chamada continua simulado", () => {

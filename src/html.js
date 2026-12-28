@@ -30,8 +30,8 @@ export function layout({ title, user, demo, uso, body, flash }) {
       <nav aria-label="Principal">
         ${
           user
-            ? `<a href="/painel">Painel</a><a href="/obras/nova">Registrar obra</a><a href="/integracoes">Integrações</a><a href="/planos">Planos</a><a href="/conta">Conta</a><form method="post" action="/sair"><button type="submit">Sair</button></form>`
-            : `<a href="/entrar">Entrar</a><a href="/cadastro" class="nav-cta">Criar conta</a><a href="/planos">Planos</a>`
+            ? `<a href="/painel">Painel</a><a href="/obras/nova">Registrar obra</a><a href="/integracoes">Integrações</a><a href="/planos">Planos</a><a href="/ajuda">Ajuda</a><a href="/conta">Conta</a><form method="post" action="/sair"><button type="submit">Sair</button></form>`
+            : `<a href="/entrar">Entrar</a><a href="/cadastro" class="nav-cta">Criar conta</a><a href="/planos">Planos</a><a href="/ajuda">Ajuda</a>`
         }
       </nav>
     </div>
@@ -42,7 +42,7 @@ export function layout({ title, user, demo, uso, body, flash }) {
     ${body}
   </main>
   <footer>
-    <p>Proteção Intelectual. ${esc("O nome não substitui registro em órgão público.")}</p>
+    <p>Proteção Intelectual. ${esc("O nome não substitui registro em órgão público.")} · <a href="/ajuda">Central de ajuda</a></p>
   </footer>
   <script src="/app.js"></script>
 </body>

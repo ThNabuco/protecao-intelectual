@@ -308,6 +308,63 @@ BEGIN
   SELECT RAISE(ABORT, 'registro de acesso so aceita acrescimo');
 END;
 
+CREATE TABLE IF NOT EXISTS work_declarations (
+  work_id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  responsible_name TEXT NOT NULL,
+  quality TEXT NOT NULL,
+  invite_coauthors INTEGER NOT NULL DEFAULT 0,
+  declared_by TEXT NOT NULL,
+  declared_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS work_declaration_coauthors (
+  id TEXT PRIMARY KEY,
+  work_id TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  percentage TEXT
+);
+
+CREATE TABLE IF NOT EXISTS support_tickets (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT,
+  user_id TEXT,
+  kind TEXT NOT NULL,
+  subject TEXT NOT NULL,
+  message TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS tenant_plans (
+  tenant_id TEXT PRIMARY KEY,
+  plan_key TEXT,
+  status TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS plan_events (
+  id TEXT PRIMARY KEY,
+  tenant_id TEXT NOT NULL,
+  action TEXT NOT NULL,
+  plan_key TEXT,
+  previous_plan_key TEXT,
+  user_id TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS coauthor_invites (
+  id TEXT PRIMARY KEY,
+  token TEXT NOT NULL UNIQUE,
+  work_id TEXT NOT NULL,
+  tenant_id TEXT NOT NULL,
+  coauthor_name TEXT NOT NULL,
+  percentage TEXT,
+  status TEXT NOT NULL DEFAULT 'pendente',
+  created_at TEXT NOT NULL,
+  responded_at TEXT
+);
+
 `;
 
 export function openDb(config) {
@@ -332,6 +389,11 @@ function migrate(db) {
   if (!hasColumn(db, "work_versions", "file_kept")) db.exec("ALTER TABLE work_versions ADD COLUMN file_kept INTEGER NOT NULL DEFAULT 1");
   if (!hasColumn(db, "work_versions", "item_note")) db.exec("ALTER TABLE work_versions ADD COLUMN item_note TEXT");
   if (!hasColumn(db, "contracts", "signature_provider")) db.exec("ALTER TABLE contracts ADD COLUMN signature_provider TEXT");
+  if (!hasColumn(db, "tenant_plans", "payment_method")) db.exec("ALTER TABLE tenant_plans ADD COLUMN payment_method TEXT");
+  if (!hasColumn(db, "plan_events", "invoice_number")) db.exec("ALTER TABLE plan_events ADD COLUMN invoice_number TEXT");
+  if (!hasColumn(db, "plan_events", "amount_label")) db.exec("ALTER TABLE plan_events ADD COLUMN amount_label TEXT");
+  if (!hasColumn(db, "plan_events", "payment_method")) db.exec("ALTER TABLE plan_events ADD COLUMN payment_method TEXT");
+  if (!hasColumn(db, "support_tickets", "protocol")) db.exec("ALTER TABLE support_tickets ADD COLUMN protocol TEXT");
   db.exec("UPDATE work_versions SET added_by = (SELECT created_by FROM works WHERE works.id = work_versions.work_id) WHERE added_by IS NULL");
 }
 
