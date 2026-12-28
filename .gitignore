@@ -1,0 +1,12 @@
+node_modules/
+data/
+dados-check/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+!.env.example
+**/secrets/
+**/*.key
+server-3000.log
