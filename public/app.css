@@ -711,3 +711,20 @@ table.works-table td:first-child .row-link::after { content: "›"; color: var(-
   table.stack.access-table td[data-label="Ação"] { padding-top: 4px; }
   table.stack.access-table tr { padding: 8px 14px; }
 }
+
+/* Decisões de 28/12/2026 à tarde */
+.ar-online-id { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; }
+.ar-online-mark { display: inline-block; font-weight: 700; letter-spacing: 0.02em; padding: 2px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.coauthor-row { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .coauthor-row { grid-template-columns: 1fr; } }
+details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+details summary { cursor: pointer; font-weight: 600; }
+footer a { color: inherit; }
+
+/* Completar com valores fictícios, 28/12/2026 */
+.ar-online-logo { height: 34px; width: auto; vertical-align: middle; }
+.ar-online-logo-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.pill.ficticio { border: 1px dashed currentColor; }
+.plan-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; }
+.plan-price { font-weight: 700; }
+.invite-list li { margin: 4px 0; }
